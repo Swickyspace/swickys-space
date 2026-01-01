@@ -1,0 +1,42 @@
+// Elements
+const startBtn = document.getElementById("start-learning-btn");
+const modal = document.getElementById("login-modal");
+const form = document.getElementById("login-form");
+const mainContent = document.getElementById("main-content");
+const welcomeMessage = document.getElementById("welcome-message");
+const lessonContent = document.getElementById("lesson-content");
+
+// Open popup
+startBtn.addEventListener("click", () => modal.style.display = "flex");
+
+// Handle login
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const firstName = document.getElementById("first-name").value.trim();
+    modal.style.display = "none";
+    document.getElementById("intro-section").style.display = "none";
+    mainContent.style.display = "flex";
+    welcomeMessage.innerHTML = `<h2>Welcome, ${firstName} 👋</h2>
+    <p>Start your English journey!</p>`;
+    showSection('home');
+});
+
+// Lessons data
+const lessons = {
+    home: "<h3>Welcome to Swicky's Space</h3><p>Select a topic from the sidebar to start learning.</p>",
+    "intro-speaking": "<h3>Lesson 1: Self Introduction</h3><p>Hello, I am Vicky. My name is Vicky Chavan.</p>",
+    "daily-sentences": "<h3>Daily Sentences</h3><p>How are you? → I am fine.</p>",
+    grammar: "<h3>Grammar</h3><p>Simple Present Tense: I study English every day.</p>",
+    dialogues: "<h3>Dialogues</h3><p>What’s your name? → My name is Vicky.</p>",
+    vocabulary: "<h3>Vocabulary</h3><p>Hobbies: Reading, Painting, Writing.</p>",
+    pronunciation: "<h3>Pronunciation</h3><p>Repeat after me: Hello, Good morning, Good evening.</p>",
+    voice: "<h3>Voice Practice</h3><p>Speak loudly and clearly: I am learning English.</p>",
+    videos: "<h3>Videos</h3><p>Video lessons will be added here.</p>",
+    downloads: "<h3>PDFs & Notes</h3><p>Click Download PDF button to save lesson.</p>",
+    quizzes: "<h3>Quizzes</h3><p>Check your knowledge with small quizzes.</p>",
+    motivation: "<h3>Motivation</h3><p>Practice daily! You will improve.</p>"
+};
+
+function showSection(name){
+    lessonContent.innerHTML = lessons[name] || "<p>Content not available yet.</p>";
+}

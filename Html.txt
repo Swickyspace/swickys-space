@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swicky's Space | Learn English Confidently</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="dark-theme">
+
+<header id="intro-section">
+    <nav class="navbar">
+        <div class="logo">Swicky's Space</div>
+    </nav>
+
+    <div class="hero">
+        <h1>Welcome to Swicky’s Space</h1>
+        <p>Learn English <strong>step by step</strong> — from <span>Simple</span> to <span>Advanced</span>.</p>
+        <p class="free-note">✔ Spoken English &nbsp; ✔ Grammar &nbsp; ✔ Confidence Building</p>
+        <button id="start-learning-btn">Start Learning for Free</button>
+    </div>
+</header>
+
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <h2>Enter Swicky’s Space</h2>
+        <p>Please fill in your details to continue learning.</p>
+        <form id="login-form">
+            <input type="text" id="first-name" placeholder="First Name" required>
+            <input type="text" id="surname" placeholder="Surname" required>
+            <input type="text" id="city" placeholder="City" required>
+            <input type="text" id="contact" placeholder="Email or Mobile Number" required>
+            <button type="submit">Enter Swicky’s Space</button>
+        </form>
+    </div>
+</div>
+
+<main id="main-content" style="display: none;">
+    <aside class="sidebar">
+        <ul>
+            <li onclick="showSection('home')">Home</li>
+            <li onclick="showSection('intro-speaking')">Introduction Speaking</li>
+            <li onclick="showSection('daily-sentences')">Daily Use Sentences</li>
+            <li onclick="showSection('grammar')">Grammar Lessons</li>
+            <li onclick="showSection('dialogues')">Speaking Dialogues</li>
+            <li onclick="showSection('vocabulary')">Vocabulary Builder</li>
+            <li onclick="showSection('pronunciation')">Pronunciation Practice</li>
+            <li onclick="showSection('voice')">Voice Practice</li>
+            <li onclick="showSection('videos')">Video Lessons</li>
+            <li onclick="showSection('downloads')">PDFs & Notes</li>
+            <li onclick="showSection('quizzes')">Quizzes & Tests</li>
+            <li onclick="showSection('motivation')">Motivation</li>
+        </ul>
+    </aside>
+
+    <section class="content-area">
+        <div id="welcome-message"></div>
+        <div id="lesson-content">
+            <p>Select a topic from the left menu to start learning.</p>
+        </div>
+        <button id="download-pdf-btn">📄 Download PDF</button>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
